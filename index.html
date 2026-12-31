@@ -180,6 +180,31 @@
         </button>
     </div>
 
+    <!-- Bottom Right Mini Note Button -->
+    <button id="mini-note-btn" type="button" aria-label="Open short note"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-gold border border-gold/45 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all hover:scale-105 active:scale-95">
+        <span>✉</span>
+        <span>A Quick Note</span>
+    </button>
+
+    <!-- Short Note Modal -->
+    <div id="mini-note-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="gold-foil-card rounded-3xl p-6 sm:p-7 border-2 border-goldDark/70 max-w-md w-full text-slate-800 relative animate-reveal text-left">
+            <button id="close-note-btn" type="button" aria-label="Close note"
+                class="absolute top-3.5 right-4 w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-slate-800 flex items-center justify-center text-sm font-bold transition">
+                ✕
+            </button>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-amber-800/80 font-semibold mb-1">31.12.2026 • Gửi Rùa</p>
+            <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Lê Trịnh Ngọc Minh thân mến,</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                Hôm nay là thứ Năm, 31.12.2026, cuối năm đã đến, sắp phải nói lời tạm biệt với năm 2026 rồi. Năm qua dù tốt hay xấu cũng hãy cảm ơn bản thân vì đã không bỏ cuộc Rùa nhé. Hãy gác lại những điều chưa trọn vẹn và tiếc nuối của năm 2026 và cùng nhau đón chào một năm 2027 hoàn toàn mới. Chúc Rùa năm mới đạt được tất cả nhé!
+            </p>
+            <div class="text-right text-sm font-semibold text-amber-900/90 font-serif italic">
+                Thân ái,
+            </div>
+        </div>
+    </div>
+
     <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-14 sm:py-16 max-w-2xl mx-auto text-center">
 
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs tracking-[0.2em] uppercase mb-5 backdrop-blur-sm">
@@ -366,6 +391,13 @@
                             class="hidden mt-3 w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-gold font-semibold text-sm border border-gold/50 shadow-lg transition-all active:scale-[0.98]">
                             Enter the Royal Chessboard ♞
                         </button>
+                        <a id="chesscom-btn"
+                            href="https://www.chess.com/play/online/friend"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-2.5 flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm border border-emerald-400/40 shadow-lg transition-all active:scale-[0.98]">
+                            <span>♟ Play Online Together on Chess.com ↗</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -457,6 +489,17 @@
         if (isPreviewMode) {
             document.getElementById('test-controls').classList.remove('hidden');
         }
+
+        const miniNoteModal = document.getElementById('mini-note-modal');
+        document.getElementById('mini-note-btn').addEventListener('click', () => {
+            miniNoteModal.classList.remove('hidden');
+        });
+        document.getElementById('close-note-btn').addEventListener('click', () => {
+            miniNoteModal.classList.add('hidden');
+        });
+        miniNoteModal.addEventListener('click', (e) => {
+            if (e.target === miniNoteModal) miniNoteModal.classList.add('hidden');
+        });
 
         function pad(n) {
             return String(Math.max(0, Math.floor(n))).padStart(2, '0');
@@ -697,7 +740,7 @@
                 playerSide = side.startsWith('White') ? 'w' : 'b';
                 boardOrientation = playerSide;
                 const confirmEl = document.getElementById('side-confirmation');
-                confirmEl.textContent = `Locked in: ${side}! Tap below to play right here on the board.`;
+                confirmEl.textContent = `Locked in: ${side}! Tap below to play on the board or invite on Chess.com.`;
                 confirmEl.classList.remove('hidden');
                 document.getElementById('start-game-btn').classList.remove('hidden');
                 showToast(`You chose ${side}! May the best player win ♥`);
